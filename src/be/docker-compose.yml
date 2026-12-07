@@ -1,0 +1,23 @@
+name: unou
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: unou-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: unou
+      POSTGRES_USER: unou
+      POSTGRES_PASSWORD: unou
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - unou-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U unou -d unou"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  unou-postgres-data:
